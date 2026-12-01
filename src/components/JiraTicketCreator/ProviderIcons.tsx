@@ -7,48 +7,6 @@ interface IconProps {
   className?: string;
 }
 
-/** Jira logo — uses brand gradient blues */
-export function JiraLogo({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 256 256" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient
-          id="jira-a"
-          x1="98.03%"
-          x2="58.89%"
-          y1="0.22%"
-          y2="40.77%"
-        >
-          <stop offset="18%" stopColor="#0052CC" />
-          <stop offset="100%" stopColor="#2684FF" />
-        </linearGradient>
-        <linearGradient
-          id="jira-b"
-          x1="100.17%"
-          x2="55.80%"
-          y1="0.45%"
-          y2="44.73%"
-        >
-          <stop offset="18%" stopColor="#0052CC" />
-          <stop offset="100%" stopColor="#2684FF" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M244.658 0H121.707a55.502 55.502 0 0 0 55.502 55.502h22.649V77.37c.02 30.625 24.841 55.447 55.5 55.502V10.993C255.358 4.923 250.228 0 244.658 0"
-        fill="#2684FF"
-      />
-      <path
-        d="M183.822 61.262H60.872c.019 30.625 24.84 55.447 55.501 55.502h22.649v21.868c.02 30.597 24.798 55.408 55.396 55.498V72.255c0-6.075-5.13-10.993-10.596-10.993"
-        fill="url(#jira-a)"
-      />
-      <path
-        d="M122.943 122.524H0c0 30.653 24.837 55.502 55.502 55.502h22.72v21.797c.02 30.625 24.84 55.447 55.5 55.502V133.517c0-6.07-5.13-10.993-10.779-10.993"
-        fill="url(#jira-b)"
-      />
-    </svg>
-  );
-}
-
 /** Anthropic/Claude starburst logo — uses fixed brand color */
 export function ClaudeLogo({ className }: IconProps) {
   return (

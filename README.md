@@ -1,6 +1,6 @@
-# JIRA Ticket Creator
+<img src="public/branding/primary-logo.jpg" alt="Ticket Craft" width="280" />
 
-A local web app that uses AI to generate well-structured JIRA tickets from plain-text descriptions. You describe what needs to be done in natural language, pick an LLM provider, and the app produces a formatted ticket with title, type, priority, labels, and a full description — ready to copy into JIRA.
+A local web app that uses AI to generate well-structured JIRA tickets and comments from plain-text descriptions. You describe what needs to be done in natural language, pick an LLM provider, and the app produces a formatted ticket with title, type, priority, labels, and a full description — ready to copy into JIRA.
 
 It runs entirely on your machine: a React frontend served by an Express backend that proxies requests to whichever LLM provider you configure. API keys never leave the server.
 

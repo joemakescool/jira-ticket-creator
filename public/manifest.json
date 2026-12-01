@@ -1,16 +1,16 @@
 {
-  "name": "JIRA Ticket Creator",
-  "short_name": "Ticket Creator",
-  "description": "AI-powered JIRA ticket generation",
+  "name": "Ticket Craft",
+  "short_name": "Ticket Craft",
+  "description": "AI-powered JIRA ticket and comment generation",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f0f9ff",
   "theme_color": "#2563eb",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/branding/app-icon.png",
+      "sizes": "1435x1435",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

@@ -1,8 +1,8 @@
 // Service Worker — enables "Install App" prompt in browsers.
 // Uses a network-first strategy since the app talks to a local API.
 
-const CACHE_NAME = 'jira-ticket-creator-v2';
-const SHELL_ASSETS = ['/', '/favicon.svg'];
+const CACHE_NAME = 'jira-ticket-creator-v4';
+const SHELL_ASSETS = ['/', '/branding/app-icon.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

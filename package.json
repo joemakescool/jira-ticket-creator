@@ -1,7 +1,7 @@
 {
-  "name": "jira-ticket-creator",
+  "name": "ticket-craft",
   "version": "1.0.0",
-  "description": "AI-powered JIRA ticket generation with swappable LLM providers",
+  "description": "AI-powered JIRA ticket and comment generation with swappable LLM providers",
   "type": "module",
   "scripts": {
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",

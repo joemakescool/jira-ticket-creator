@@ -9,7 +9,7 @@
 
 import { useState, useEffect, useCallback, type ReactNode } from 'react';
 import { Sun, Moon, AlertCircle, RefreshCw } from 'lucide-react';
-import { JiraLogo } from './ProviderIcons';
+import { AppIcon } from './BrandLogo';
 import { useTheme } from '../../contexts/themeContextValue';
 import type { AppMode } from './types';
 
@@ -139,9 +139,9 @@ export function JiraTicketCreator() {
           <div className="bg-white/20 backdrop-blur-xl border-white/30 dark:bg-slate-800/20 dark:border-slate-700/50 rounded-xl px-4 py-3 shadow-lg border">
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-2 min-w-0 flex-1">
-                <JiraLogo className="w-7 h-7 flex-shrink-0" />
+                <AppIcon className="w-8 h-8 flex-shrink-0 rounded-lg shadow-sm" />
                 <h1 className="text-lg font-bold text-slate-800 dark:text-white truncate">
-                  JIRA Ticket Creator
+                  Ticket Craft
                 </h1>
               </div>
 
