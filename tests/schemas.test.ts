@@ -7,7 +7,7 @@ import {
   generateCommentSchema,
   ticketInputSchema,
 } from '../server/validation/schemas';
-import { MAX_COMMENT_CONTEXT_LENGTH, MAX_COMMENT_NOTES_LENGTH } from '../src/types/ticket';
+import { COMMENT_TYPES, MAX_COMMENT_CONTEXT_LENGTH, MAX_COMMENT_NOTES_LENGTH } from '../src/types/ticket';
 
 describe('ticketInputSchema', () => {
   it('accepts a valid minimal input', () => {
@@ -180,8 +180,8 @@ describe('generateCommentSchema', () => {
     expect(result.success).toBe(true);
   });
 
-  it('accepts both comment types', () => {
-    for (const type of ['status-update', 'question']) {
+  it('accepts all comment types', () => {
+    for (const type of COMMENT_TYPES) {
       const result = generateCommentSchema.safeParse({ input: { ...validInput, type } });
       expect(result.success).toBe(true);
     }

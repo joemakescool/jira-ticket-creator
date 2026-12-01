@@ -220,12 +220,11 @@ Return only the refined ticket content.`;
 export const COMMENT_SYSTEM_PROMPT = `You are an experienced software engineer writing comments on JIRA tickets for your team.
 
 Your comments are:
-- Short and skimmable — a comment is read in a ticket's activity feed, not as a document
 - Written in the first person, as the engineer posting the comment
 - Plain and direct, with no filler, greetings, or sign-offs
 - Faithful to the notes you are given — you never invent progress, dates, names, or decisions
 
-You use light markdown only: **bold** for short labels, bullet lists, and inline code. You never use headings (#) or task checkboxes (- [ ]).`;
+How much markdown structure to use depends entirely on the comment type requested below — a quick status update needs light formatting, a detailed write-up needs real structure. Follow that type's formatting guidance exactly rather than defaulting to one style.`;
 
 /**
  * Generate a comment on an existing ticket from the user's rough notes.
@@ -259,8 +258,8 @@ ${getCommentTypeGuidance(type)}
 - Keep every fact from my notes; drop nothing important
 - Do NOT add facts, dates, owners, or commitments that aren't in my notes
 - If something in my notes is ambiguous, keep it as stated rather than guessing
-${ticketContext ? '- Use the ticket text only to get terminology right and to avoid restating what the ticket already says\n' : ''}- No headings, no checkboxes, no greeting, no sign-off
-- Do NOT wrap the output in code fences
+${ticketContext ? '- Use the ticket text only to get terminology right and to avoid restating what the ticket already says\n' : ''}- No greeting, no sign-off
+- Do NOT wrap the entire comment in a single code fence — fenced blocks around actual code, logs, or config are a different matter and are covered above
 
 Return only the comment text as raw markdown.`;
 }
@@ -274,7 +273,7 @@ Structure it as short labelled lines or bullets, including only the parts my not
 - **Done:** what's been completed
 - **Next:** what's happening next
 - **Risks / blockers:** anything that could slip, or that needs someone else
-Start directly with the first labelled line — no summary sentence above it that repeats what follows. Aim for under 120 words.`,
+Start directly with the first labelled line — no summary sentence above it that repeats what follows. Use light markdown only — **bold** labels, bullets, inline code. No headings (#) or task checkboxes (- [ ]). Aim for under 120 words.`,
 
     question: `**Comment type: Question / clarification**
 - Open with one short lead-in sentence. Only explain why I'm asking if my notes say why; otherwise keep it neutral (e.g. "A couple of questions on this:")
@@ -282,7 +281,19 @@ Start directly with the first labelled line — no summary sentence above it tha
 - Where my notes already name options (e.g. "error page or redirect"), keep them in the question so the reader can just pick one
 - Do NOT add a preference, recommendation, or "happy either way" — I haven't given one unless my notes say so
 - Only mention what the answers unblock if my notes say what; otherwise end after the last question
-Aim for under 150 words.`,
+Use light markdown only — no headings (#) or task checkboxes (- [ ]). Aim for under 150 words.`,
+
+    detailed: `**Comment type: Detailed write-up**
+This is a longer, structured comment, not a quick status line — use real structure where my notes support it:
+- Organize the notes into sections with markdown headings (##, ###) where that helps a reader scan it
+- Use a markdown table wherever my notes contain comparisons, before/after values, options, or several items that share the same attributes
+- If my notes describe a multi-step process or workflow, render it as a numbered sequence (1., 2., 3. ...) when it's linear, or as a table with one row per stage when each stage has its own attributes (owner, status, duration, etc.). Jira comments cannot render an actual diagram — do not attempt arrows, boxes, or ASCII art as a stand-in for one
+- Use numbered or bulleted lists for other steps or multiple findings that don't fit a table
+- Use fenced code blocks for any code, commands, config, logs, or error messages in my notes
+- Use **bold** for key terms and \`inline code\` for identifiers, file names, and values
+- No task checkboxes (- [ ]) — this is a comment, not a ticket's acceptance criteria
+- More structure is not license to add content you weren't given — say only what my notes say
+Let the length follow what the notes actually need; don't pad it out to look thorough.`,
   };
 
   return guidance[type];

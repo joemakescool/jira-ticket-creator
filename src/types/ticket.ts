@@ -110,7 +110,7 @@ export interface GeneratedTicket {
  * Kinds of comment the app can write on an existing ticket. A const tuple so the
  * Zod schema and the UI options derive from the same list.
  */
-export const COMMENT_TYPES = ['status-update', 'question'] as const;
+export const COMMENT_TYPES = ['status-update', 'question', 'detailed'] as const;
 
 export type CommentType = (typeof COMMENT_TYPES)[number];
 

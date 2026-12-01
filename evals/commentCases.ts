@@ -115,20 +115,54 @@ export const CASES: EvalCase[] = [
     mustNotInclude: [/expire immediately after being sent/i],
     maxWords: 80,
   },
+  {
+    id: 'detailed-comparison',
+    input: {
+      type: 'detailed',
+      notes:
+        'ran load test before and after the caching change. before: p50 120ms, p99 800ms, error rate 2%. '
+        + 'after: p50 40ms, p99 150ms, error rate 0.1%. tested on staging with 500 concurrent users. '
+        + 'next step is rolling out to prod behind a feature flag',
+    },
+    mustInclude: [/120ms/, /800ms/, /40ms/, /150ms/, /0\.1%/, /feature flag/i],
+    // Must not claim the rollout already happened or add a recommendation not in the notes.
+    mustNotInclude: [/already (rolled out|in prod|live)/i, /\brecommend\b/i],
+  },
+  {
+    id: 'detailed-workflow',
+    // A linear multi-stage process with per-stage attributes — must become a
+    // numbered sequence or stage table, never an ASCII arrow/box diagram.
+    input: {
+      type: 'detailed',
+      notes:
+        'deployment process for the new auth service: step 1 is code review, owned by sam, status done. '
+        + 'step 2 is deploy to staging, owned by the infra team, status in progress. '
+        + 'step 3 is QA signoff, owned by priya, status not started. '
+        + 'step 4 is deploy to prod, owned by sam, status not started',
+    },
+    mustInclude: [/sam/i, /infra team/i, /priya/i, /staging/i, /QA signoff/i, /prod/i],
+    // No ASCII-art diagram stand-ins (arrows, box-drawing characters).
+    mustNotInclude: [/-->/, /[─│┌┐└┘]/],
+  },
 ];
 
 /** Rules every comment must satisfy, whatever the case. */
 export function universalChecks(text: string, c: EvalCase): Check[] {
   const words = text.split(/\s+/).filter(Boolean).length;
+  // Only `detailed` is allowed headings and code fences — status-update and
+  // question are still meant to stay light and skimmable.
+  const isDetailed = c.input.type === 'detailed';
   const checks: Check[] = [
-    { name: 'no headings', pass: !/^#{1,6}\s/m.test(text) },
     { name: 'no task checkboxes', pass: !/^\s*[-*]\s+\[[ x]\]/im.test(text) },
-    { name: 'no code fences', pass: !text.includes('```') },
     {
       name: 'no greeting/sign-off',
       pass: !/^(hi|hey|hello)\b|\b(thanks|cheers|regards),?\s*$/im.test(text),
     },
   ];
+  if (!isDetailed) {
+    checks.push({ name: 'no headings', pass: !/^#{1,6}\s/m.test(text) });
+    checks.push({ name: 'no code fences', pass: !text.includes('```') });
+  }
   if (c.maxWords) {
     checks.push({ name: `≤ ${c.maxWords} words`, pass: words <= c.maxWords, detail: `${words} words` });
   }

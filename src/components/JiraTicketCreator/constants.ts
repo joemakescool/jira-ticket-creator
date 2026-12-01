@@ -3,7 +3,7 @@
  * Centralized configuration for reusability
  */
 
-import { CheckSquare, FileText, Bug, Zap, Upload, TrendingUp, AlertCircle, AlertTriangle, Flame, Layout, LayoutGrid, AlignLeft, AlignJustify, Code2, Briefcase, User, ListChecks, Activity, HelpCircle } from 'lucide-react';
+import { CheckSquare, FileText, Bug, Zap, Upload, TrendingUp, AlertCircle, AlertTriangle, Flame, Layout, LayoutGrid, AlignLeft, AlignJustify, Code2, Briefcase, User, ListChecks, Activity, HelpCircle, Table2 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { RefinementStyle, CommentType } from '../../types/ticket';
 
@@ -207,6 +207,14 @@ export const COMMENT_TYPE_OPTIONS: CommentTypeConfig[] = [
     description: 'Ask for missing details or a decision',
     placeholder:
       'e.g. does the 24h expiry apply to SSO users too? and should old links show an error page or redirect to login?',
+  },
+  {
+    value: 'detailed',
+    label: 'Detailed',
+    icon: Table2,
+    description: 'Long-form write-up with tables, headings, and structure',
+    placeholder:
+      'e.g. load test results before/after the caching change: p50 120ms -> 40ms, p99 800ms -> 150ms, error rate 2% -> 0.1%. tested on staging with 500 concurrent users. next step is rolling out to prod behind a feature flag',
   },
 ];
 

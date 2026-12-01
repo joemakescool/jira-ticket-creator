@@ -157,9 +157,8 @@ describe('buildRefinementPrompt', () => {
 });
 
 describe('COMMENT_SYSTEM_PROMPT', () => {
-  it('forbids the ticket-style structure that SYSTEM_PROMPT asks for', () => {
-    expect(COMMENT_SYSTEM_PROMPT).toMatch(/never use headings/i);
-    expect(COMMENT_SYSTEM_PROMPT).toContain('- [ ]');
+  it('defers formatting (headings, checkboxes) to the per-type guidance', () => {
+    expect(COMMENT_SYSTEM_PROMPT).toMatch(/comment type requested below/i);
   });
 
   it('tells the model not to invent facts', () => {
@@ -184,6 +183,35 @@ describe('buildCommentPrompt', () => {
     expect(question).toContain('Question');
     expect(question).toContain('numbered');
     expect(question).not.toContain('**Done:**');
+
+    const detailed = buildCommentPrompt({ notes, type: 'detailed' });
+    expect(detailed).toContain('Detailed write-up');
+    expect(detailed).toContain('markdown table');
+    expect(detailed).not.toContain('**Done:**');
+  });
+
+  it('tells the detailed type to render workflows as a numbered sequence or stage table, never a diagram', () => {
+    const detailed = buildCommentPrompt({ notes, type: 'detailed' });
+    expect(detailed).toMatch(/multi-step process or workflow/i);
+    expect(detailed).toMatch(/numbered sequence/i);
+    expect(detailed).toMatch(/table with one row per stage/i);
+    expect(detailed).toMatch(/cannot render an actual diagram/i);
+    expect(detailed).toMatch(/do not attempt arrows, boxes, or ascii art/i);
+  });
+
+  it('only allows headings, tables, and code blocks for the detailed type', () => {
+    const status = buildCommentPrompt({ notes, type: 'status-update' });
+    expect(status).toContain('light markdown only');
+    expect(status).toMatch(/no headings.*task checkboxes/i);
+
+    const question = buildCommentPrompt({ notes, type: 'question' });
+    expect(question).toContain('light markdown only');
+    expect(question).toMatch(/no headings.*task checkboxes/i);
+
+    const detailed = buildCommentPrompt({ notes, type: 'detailed' });
+    expect(detailed).toMatch(/markdown headings/i);
+    expect(detailed).toMatch(/fenced code blocks/i);
+    expect(detailed).toMatch(/no task checkboxes/i);
   });
 
   /**
